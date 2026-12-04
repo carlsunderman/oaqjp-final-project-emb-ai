@@ -14,7 +14,7 @@ def index():
 
 
 @app.route("/emotionDetector")
-def emotionDetector():
+def predict_emotion():
     """Return the emotion analysis of the textToAnalyze query parameter."""
     text_to_analyze = request.args.get("textToAnalyze")
     response = emotion_detector(text_to_analyze)
