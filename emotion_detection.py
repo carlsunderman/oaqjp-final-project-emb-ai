@@ -10,7 +10,8 @@ def emotion_detector(text_to_analyze: str) -> dict:
 
     Sends the text to the Watson NLP Emotion Predict function, converts the
     response text into a dictionary, extracts the anger, disgust, fear, joy
-    and sadness scores, and determines the dominant emotion.
+    and sadness scores from emotionPredictions, and determines the dominant
+    emotion.
     """
     URL = "https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict"
     HEADERS = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
@@ -19,12 +20,12 @@ def emotion_detector(text_to_analyze: str) -> dict:
     response = requests.post(URL, json=input_json, headers=HEADERS)
     formatted_response = json.loads(response.text)
 
-    predicted_emotion = formatted_response["predictedEmotion"]
-    anger = predicted_emotion["anger"]
-    disgust = predicted_emotion["disgust"]
-    fear = predicted_emotion["fear"]
-    joy = predicted_emotion["joy"]
-    sadness = predicted_emotion["sadness"]
+    emotion_scores = formatted_response["emotionPredictions"][0]["emotion"]
+    anger = emotion_scores["anger"]
+    disgust = emotion_scores["disgust"]
+    fear = emotion_scores["fear"]
+    joy = emotion_scores["joy"]
+    sadness = emotion_scores["sadness"]
 
     emotions = {
         "anger": anger,
